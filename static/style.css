@@ -1,19 +1,65 @@
+/* Убираем прокрутку страницы */
 body {
     font-family: Arial, sans-serif;
     background: #f4f4f4;
     margin: 0;
     padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
+.two-columns {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px;
+    /* Высота определяется содержимым, но не больше окна */
+    max-height: calc(100vh - 40px);
+    overflow: hidden;
+}
+
+/* Левая колонка: высота подстраивается под изображение */
+.image-side {
+    flex: 0 0 auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    /* Высота будет равна высоте img + 40px */
+}
+
+.image-side img {
+    max-width: 100%;
+    max-height: calc(100vh - 80px); /* чтобы изображение влезало в окно */
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Правая колонка: растягивается по высоте левой */
 .chat-container {
-    max-width: 500px;
-    margin: 40px auto;
+    flex: 1;
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Высота будет равна высоте левой колонки (align-items: stretch у родителя) */
 }
+
+/* Только здесь вертикальная прокрутка */
 .chat-box {
-    height: 300px;
+    flex: 1;
     overflow-y: auto;
     border: 1px solid #ddd;
     border-radius: 4px;
@@ -21,20 +67,27 @@ body {
     margin-bottom: 10px;
     background: #fafafa;
 }
+
 .message {
     margin: 8px 0;
 }
+
 .user {
     text-align: right;
     color: #1976d2;
 }
+
 .llm {
     text-align: left;
-    color: #388e3c;
+    color: #808080;
 }
+
+/* Форма внизу */
 #chat-form {
     display: flex;
+    margin-top: auto;
 }
+
 #user-input {
     flex: 1;
     padding: 8px;
@@ -42,6 +95,7 @@ body {
     border-radius: 4px 0 0 4px;
     outline: none;
 }
+
 #chat-form button {
     padding: 8px 16px;
     border: none;
@@ -50,6 +104,27 @@ body {
     border-radius: 0 4px 4px 0;
     cursor: pointer;
 }
+
 #chat-form button:hover {
     background: #1565c0;
+}
+
+/* Адаптивность: на узких экранах вертикальное расположение */
+@media (max-width: 768px) {
+    .two-columns {
+        flex-direction: column;
+        margin: 10px;
+        max-height: none;
+        height: auto;
+    }
+    .image-side {
+        width: 100%;
+        justify-content: center;
+    }
+    .image-side img {
+        max-height: 40vh;
+    }
+    body {
+        overflow-y: auto; /* на мобильных разрешаем прокрутку страницы, иначе не влезет */
+    }
 }

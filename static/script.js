@@ -1,3 +1,17 @@
+// Функция для прокрутки чата вниз
+function scrollChatToBottom() {
+    const chatBox = document.getElementById('chat-box');
+    if (chatBox) {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+}
+
+// Прокручиваем вниз при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    scrollChatToBottom();
+});
+
+// Обработка отправки сообщения
 document.getElementById('chat-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     const input = document.getElementById('user-input');
@@ -7,7 +21,7 @@ document.getElementById('chat-form').addEventListener('submit', async function(e
 
     // Display user message
     chatBox.innerHTML += `<div class="message user"><strong>Вы:</strong> ${userMessage}</div>`;
-    chatBox.scrollTop = chatBox.scrollHeight;
+    scrollChatToBottom();
     input.value = '';
 
     // Send to backend (adjust endpoint as needed)
@@ -20,5 +34,5 @@ document.getElementById('chat-form').addEventListener('submit', async function(e
 
     // Display LLM response
     chatBox.innerHTML += `<div class="message llm"><strong>Консультант:</strong> ${data.reply}</div>`;
-    chatBox.scrollTop = chatBox.scrollHeight;
+    scrollChatToBottom();
 });
