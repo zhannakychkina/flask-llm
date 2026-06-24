@@ -21,6 +21,7 @@
 ```bash
 git clone https://github.com/zhannakychkina/flask-llm.git
 cd flask-llm
+ ```
 ---
 
 ## 3. Создание виртуального окружения
